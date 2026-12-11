@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-sans-ui), system-ui, sans-serif;
+  --font-serif: var(--font-serif-postal), Georgia, serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background-color: #dfd0b8;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(155, 28, 36, 0.11) 0%, transparent 40%),
+    radial-gradient(circle at 88% 12%, rgba(22, 72, 49, 0.12) 0%, transparent 42%),
+    radial-gradient(circle at 50% 100%, rgba(150, 108, 60, 0.14) 0%, transparent 50%);
+  color: #241914;
+}
+
+.borde-correo-navideno {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #9b1c24 0px,
+    #9b1c24 12px,
+    #fffdf7 12px,
+    #fffdf7 20px,
+    #1b5137 20px,
+    #1b5137 32px,
+    #fffdf7 32px,
+    #fffdf7 40px
+  );
+}
+
+.papel-postal {
+  background-color: #fffdf7;
+  background-image: radial-gradient(rgba(155, 28, 36, 0.04) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+@keyframes caer-nieve {
+  0% {
+    transform: translate3d(0, -8vh, 0);
+  }
+  50% {
+    transform: translate3d(var(--deriva, 14px), 52vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 108vh, 0);
+  }
+}
+
+.copo-nieve {
+  position: absolute;
+  top: 0;
+  will-change: transform;
+  animation-name: caer-nieve;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.copo-punto {
+  border-radius: 9999px;
+  background-color: #ffffff;
+  border: 1px solid rgba(145, 168, 188, 0.55);
+  box-shadow: 0 1px 4px rgba(102, 126, 148, 0.35);
+}
+
+.copo-cristal {
+  color: #ffffff;
+  filter: drop-shadow(0 1px 2px rgba(96, 120, 142, 0.55));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copo-nieve {
+    animation: none;
+    transform: translate3d(0, 14vh, 0);
+  }
 }
