@@ -2,12 +2,12 @@ import { personalidades, santas, type Personalidad } from "@/lib/personalidades"
 
 export function PantallaBienvenida({ elegir }: { elegir: (id: Personalidad) => void }) {
   return (
-    <section className="mx-auto max-w-3xl text-center">
-      <h2 className="font-serif text-3xl font-bold text-[#16422d] sm:text-4xl">
+    <section className="bienvenida text-center">
+      <h2 className="font-serif text-2xl font-bold text-[#16422d] sm:text-3xl">
         ¿A qué Santa quieres escribirle?
       </h2>
-      <p className="mt-2 mb-7">Elige tu Santa favorito y envía tu carta al Polo Norte.</p>
-      <div className="grid gap-6 sm:grid-cols-2">
+      <p className="mt-1 mb-4 text-sm">Elige tu Santa favorito y envía tu carta al Polo Norte.</p>
+      <div className="tarjetas grid gap-4 sm:grid-cols-2">
         {personalidades.map((id) => {
           const santa = santas[id];
           return (

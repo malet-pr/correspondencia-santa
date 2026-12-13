@@ -212,3 +212,55 @@ body {
   font-size: 7.4cqi;
   margin-bottom: 1.5cqi;
 }
+
+.tarjetas {
+  margin: auto;
+  max-width: 17rem;
+}
+
+@media (min-width: 40rem) {
+  main:has(.bienvenida) {
+    padding-block: 1rem;
+  }
+
+  /* Reservar espacio para el encabezado, la bienvenida y el pie. */
+  .tarjetas {
+    max-width: clamp(25rem, 100svh - 22.5rem, 35rem);
+  }
+}
+
+@media (min-width: 40rem) and (max-height: 52rem) {
+  .tarjetas {
+    max-width: clamp(25rem, 100svh - 19rem, 35rem);
+  }
+
+  .estafeta:has(.bienvenida) header > div,
+  .estafeta:has(.bienvenida) footer {
+    padding-block: .625rem;
+  }
+}
+
+@container (width < 15rem) {
+  .leyenda {
+    font-size: .75rem;
+    line-height: 1.25;
+  }
+  .retrato {
+    inset-block-end: 38%;
+  }
+}
+
+@media (min-width: 40rem) and (max-height: 44rem) {
+  .bienvenida > p {
+    display: none;
+  }
+  .bienvenida h2 {
+    margin-bottom: .5rem;
+  }
+  main:has(.bienvenida) {
+    padding-block: .5rem;
+  }
+  .estafeta:has(.bienvenida) footer {
+    padding-block: .25rem;
+  }
+}
