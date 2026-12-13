@@ -44,12 +44,12 @@ export function BuzonNavideno({
       <div className="flex h-full flex-col rounded-[20px] bg-[#fffdf7] p-5 sm:p-7">
         <div className="mb-5 flex flex-col gap-4 border-b border-[#efe2d0] pb-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#8f1d24]/10 px-3 py-1 text-xs font-semibold tracking-wide text-[#8f1d24] uppercase">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-(--tinta)/10 px-3 py-1 text-xs font-semibold tracking-wide text-(--tinta) uppercase">
               <span aria-hidden="true">📮</span> Buzón Navideño
             </span>
             <h2
               id="titulo-buzon"
-              className="mt-2 font-serif text-2xl font-semibold text-[#241914]"
+              className="mt-2 titulo-tema text-2xl font-semibold text-[#241914]"
             >
               Correo del Polo Norte
             </h2>
@@ -65,9 +65,9 @@ export function BuzonNavideno({
               role="tab"
               aria-selected={pestanaActiva === "postal"}
               onClick={() => onCambiarPestana("postal")}
-              className={`cursor-pointer rounded-lg px-3 py-2 text-sm font-semibold transition focus-visible:ring-2 focus-visible:ring-[#16422d] focus-visible:outline-none ${
+              className={`cursor-pointer rounded-lg px-3 py-2 text-sm font-semibold transition focus-visible:ring-2 focus-visible:ring-(--oscuro) focus-visible:outline-none ${
                 pestanaActiva === "postal"
-                  ? "bg-[#16422d] text-white shadow-sm"
+                  ? "bg-(--oscuro) text-white shadow-sm"
                   : "text-[#4a372c] hover:text-[#241914]"
               }`}
             >
@@ -78,9 +78,9 @@ export function BuzonNavideno({
               role="tab"
               aria-selected={pestanaActiva === "recientes"}
               onClick={() => onCambiarPestana("recientes")}
-              className={`cursor-pointer rounded-lg px-3 py-2 text-sm font-semibold transition focus-visible:ring-2 focus-visible:ring-[#16422d] focus-visible:outline-none ${
+              className={`cursor-pointer rounded-lg px-3 py-2 text-sm font-semibold transition focus-visible:ring-2 focus-visible:ring-(--oscuro) focus-visible:outline-none ${
                 pestanaActiva === "recientes"
-                  ? "bg-[#16422d] text-white shadow-sm"
+                  ? "bg-(--oscuro) text-white shadow-sm"
                   : "text-[#4a372c] hover:text-[#241914]"
               }`}
             >
@@ -96,10 +96,10 @@ export function BuzonNavideno({
                 aria-live="polite"
                 className="flex min-h-[320px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#d7be9e] bg-[#fbf5ea] px-6 py-10 text-center"
               >
-                <div className="mb-4 flex h-16 w-16 animate-bounce items-center justify-center rounded-full bg-[#8f1d24]/12 text-3xl">
+                <div className="mb-4 flex h-16 w-16 animate-bounce items-center justify-center rounded-full bg-(--tinta)/12 text-3xl">
                   🧝
                 </div>
-                <p className="font-serif text-xl font-semibold text-[#241914]">
+                <p className="titulo-tema text-xl font-semibold text-[#241914]">
                   Los elfos están entregando tu carta...
                 </p>
                 <p className="mt-2 max-w-sm text-sm text-[#5c483d]">
@@ -111,7 +111,7 @@ export function BuzonNavideno({
               <article className="papel-postal rounded-2xl border-2 border-[#d8be9b] p-5 shadow-inner sm:p-6">
                 <div className="mb-5 flex flex-wrap items-start justify-between gap-4 border-b border-dashed border-[#d8be9b] pb-4">
                   <div>
-                    <p className="text-xs font-bold tracking-widest text-[#8f1d24] uppercase">
+                    <p className="text-xs font-bold tracking-widest text-(--tinta) uppercase">
                       Postal Oficial del Polo Norte
                     </p>
                     <p className="mt-1 text-sm font-medium text-[#4d3b30]">
@@ -123,12 +123,12 @@ export function BuzonNavideno({
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-2 rounded-xl border-2 border-[#8f1d24]/45 bg-[#faf1e3] px-3 py-2 text-right">
+                  <div className="flex items-center gap-2 rounded-xl border-2 border-(--tinta)/45 bg-[#faf1e3] px-3 py-2 text-right">
                     <span className="text-xl" aria-hidden="true">
                       🦌
                     </span>
                     <div>
-                      <p className="text-[11px] font-bold tracking-wider text-[#8f1d24] uppercase">
+                      <p className="text-[11px] font-bold tracking-wider text-(--tinta) uppercase">
                         Matasellos
                       </p>
                       <p className="text-xs font-semibold text-[#241914]">
@@ -153,10 +153,10 @@ export function BuzonNavideno({
               </article>
             ) : (
               <div className="flex min-h-[320px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#d7be9e] bg-[#fbf5ea] px-6 py-10 text-center">
-                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#16422d]/10 text-3xl">
+                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-(--oscuro)/10 text-3xl">
                   🎄
                 </div>
-                <h3 className="font-serif text-xl font-semibold text-[#241914]">
+                <h3 className="titulo-tema text-xl font-semibold text-[#241914]">
                   Tu postal aparecerá aquí
                 </h3>
                 <p className="mt-2 max-w-md text-sm leading-relaxed text-[#5c483d]">
@@ -194,9 +194,9 @@ export function BuzonNavideno({
                       <button
                         type="button"
                         onClick={() => onSeleccionarCarta(item)}
-                        className={`w-full cursor-pointer rounded-2xl border p-4 text-left transition focus-visible:ring-2 focus-visible:ring-[#16422d] focus-visible:outline-none ${
+                        className={`w-full cursor-pointer rounded-2xl border p-4 text-left transition focus-visible:ring-2 focus-visible:ring-(--oscuro) focus-visible:outline-none ${
                           esActiva
-                            ? "border-[#8f1d24] bg-[#8f1d24]/6"
+                            ? "border-(--tinta) bg-(--tinta)/6"
                             : "border-[#e6d5be] bg-[#fffaf1] hover:border-[#c8a97e] hover:bg-[#faf1e2]"
                         }`}
                       >
@@ -214,7 +214,7 @@ export function BuzonNavideno({
                         <p className="mt-1.5 line-clamp-2 text-sm text-[#4a372c]">
                           {item.carta}
                         </p>
-                        <p className="mt-2 text-xs font-semibold text-[#16422d]">
+                        <p className="mt-2 text-xs font-semibold text-(--oscuro)">
                           Ver postal de respuesta →
                         </p>
                       </button>

@@ -1,3 +1,4 @@
+import { esPersonalidad } from "@/lib/personalidades";
 import { NextResponse } from "next/server";
 import {
   generarRespuesta,
@@ -6,8 +7,12 @@ import {
   validarSolicitudCarta,
 } from "@/lib/santa";
 
-export async function GET() {
-  const cartas = obtenerCartasRecientes();
+export async function GET(request: Request) {
+  const personalidad = new URL(request.url).searchParams.get("personalidad") ?? "clasico";
+  if (!esPersonalidad(personalidad)) {
+    return NextResponse.json({ error: "Elige un Santa válido." }, { status: 400 });
+  }
+  const cartas = obtenerCartasRecientes(personalidad);
   return NextResponse.json({ cartas }, { status: 200 });
 }
 

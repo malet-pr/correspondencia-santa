@@ -1,7 +1,10 @@
+import { esPersonalidad, type Personalidad } from "./personalidades";
+
 export const MAX_CARTA_CARACTERES = 500;
-const MAX_CARTAS_RECIENTES = 50;
+export const MAX_CARTAS_RECIENTES = 50;
 
 export interface SolicitudCarta {
+  personalidad: Personalidad;
   nombre: string;
   ciudad: string;
   carta: string;
@@ -9,6 +12,7 @@ export interface SolicitudCarta {
 
 export interface CartaReciente {
   id: string;
+  personalidad: Personalidad;
   nombre: string;
   ciudad: string;
   carta: string;
@@ -51,6 +55,15 @@ const PLANTILLAS_SANTA: Array<(ctx: PlantillaContexto) => string> = [
     `Saludos muy especiales para ti, ${nombre}, en ${ciudad}:\n\n¡Jo, jo, jo! Muchas gracias por enviarme tu carta al Polo Norte. Me dio muchísimo gusto leerla junto a una taza de chocolate caliente mientras los elfos afinaban los últimos detalles de los juguetes.\n\n${detalleCarta} Prometo llevar tus buenos deseos muy cerca del corazón cuando el trineo sobrevuele los tejados de ${ciudad} guiado por la luz de Rodolfo.\n\nDisfruta mucho esta temporada con quienes más quieres.\n\nCon cariño,\nSanta Claus`,
 ];
 
+const variantes: Record<Exclude<Personalidad, "clasico">, (ctx: PlantillaContexto) => string> = {
+  sarcastico: ({ nombre, ciudad, detalleCarta }) =>
+    `¡Hola, ${nombre}!\n\nTu carta de ${ciudad} llegó justo a tiempo. Los elfos estrenaron un buzón que ordena las cartas por tamaño. Una idea brillante, hasta que llegó una en forma de acordeón.\n\n${detalleCarta}\n\nTe mando un abrazo enorme. Ya intenté envolverlo, pero se me acabó la cinta.\n\nSanta Sarcástico`,
+  programador: ({ nombre, ciudad, detalleCarta }) =>
+    `¡Hola, ${nombre}!\n\nAcabo de recibir tu carta desde ${ciudad}. Al abrirla, mi programa de luces encendió todo el taller al ritmo de un villancico.\n\n${detalleCarta}\n\nYa marqué ${ciudad} en el mapa del trineo. Solo me falta corregir un error que nos lleva a la cocina cada vez que alguien dice «galletas». Rodolfo insiste en que lo deje así.\n\n¡Feliz Navidad!\nSanta Programador`,
+  mago: ({ nombre, ciudad, detalleCarta }) =>
+    `¡Saludos, ${nombre}!\n\nUna lechuza de nieve trajo tu carta desde ${ciudad} hasta la torre de mi escuela de magia. Al tocar el sobre con mi varita, las palabras flotaron sobre los libros de hechizos.\n\n${detalleCarta}\n\nEsta noche enviaré una pequeña constelación hacia ${ciudad}. Si ves una estrella que te guiña el ojo, ya sabes de dónde viene.\n\nCon un abrazo encantado,\nSanta Mago`,
+};
+
 function extraerDetalleContextual(carta: string): string {
   const texto = carta.toLowerCase();
 
@@ -78,13 +91,14 @@ export function generarRespuesta({
   nombre,
   ciudad,
   carta,
+  personalidad,
 }: SolicitudCarta): string {
   const nombreLimpio = nombre.trim();
   const ciudadLimpia = ciudad.trim();
   const cartaLimpia = carta.trim();
 
   const indice = Math.floor(Math.random() * PLANTILLAS_SANTA.length);
-  const plantilla = PLANTILLAS_SANTA[indice];
+  const plantilla = personalidad === "clasico" ? PLANTILLAS_SANTA[indice] : variantes[personalidad];
 
   return plantilla({
     nombre: nombreLimpio,
@@ -99,6 +113,10 @@ export function validarSolicitudCarta(payload: unknown): ResultadoValidacion {
   }
 
   const record = payload as Record<string, unknown>;
+  const { personalidad = "clasico" } = record;
+  if (!esPersonalidad(personalidad)) {
+    return { ok: false, error: "Elige un Santa válido." };
+  }
   const nombre = typeof record.nombre === "string" ? record.nombre.trim() : "";
   const ciudad = typeof record.ciudad === "string" ? record.ciudad.trim() : "";
   const carta = typeof record.carta === "string" ? record.carta.trim() : "";
@@ -121,31 +139,32 @@ export function validarSolicitudCarta(payload: unknown): ResultadoValidacion {
 
   return {
     ok: true,
-    datos: { nombre, ciudad, carta },
+    datos: { personalidad, nombre, ciudad, carta },
   };
 }
 
 declare global {
-  var __santaBuzonCartas: CartaReciente[] | undefined;
+  var __buzonesSanta: Map<Personalidad, CartaReciente[]> | undefined;
 }
 
-function obtenerAlmacen(): CartaReciente[] {
-  if (!globalThis.__santaBuzonCartas) {
-    globalThis.__santaBuzonCartas = [];
-  }
-  return globalThis.__santaBuzonCartas;
+function obtenerAlmacen(personalidad: Personalidad): CartaReciente[] {
+  const buzones = globalThis.__buzonesSanta ??= new Map<Personalidad, CartaReciente[]>();
+  const cartas = buzones.get(personalidad) ?? [];
+  buzones.set(personalidad, cartas);
+  return cartas;
 }
 
 export function guardarCarta(
   datos: SolicitudCarta,
   respuesta: string
 ): CartaReciente {
-  const almacen = obtenerAlmacen();
+  const almacen = obtenerAlmacen(datos.personalidad);
   const selloPostal =
     SELLOS_POSTALES[almacen.length % SELLOS_POSTALES.length];
 
   const nuevaCarta: CartaReciente = {
     id: crypto.randomUUID(),
+    personalidad: datos.personalidad,
     nombre: datos.nombre,
     ciudad: datos.ciudad,
     carta: datos.carta,
@@ -162,6 +181,6 @@ export function guardarCarta(
   return nuevaCarta;
 }
 
-export function obtenerCartasRecientes(): CartaReciente[] {
-  return [...obtenerAlmacen()];
+export function obtenerCartasRecientes(personalidad: Personalidad): CartaReciente[] {
+  return [...obtenerAlmacen(personalidad)];
 }

@@ -71,12 +71,12 @@ export function FormularioCarta({
     >
       <div className="mb-5 flex items-start justify-between gap-3 border-b border-[#efe2d0] pb-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#16422d]/10 px-3 py-1 text-xs font-semibold tracking-wide text-[#16422d] uppercase">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-(--oscuro)/10 px-3 py-1 text-xs font-semibold tracking-wide text-(--oscuro) uppercase">
             <span aria-hidden="true">✉️</span> Escritorio Postal
           </span>
           <h2
             id="titulo-formulario"
-            className="mt-2 font-serif text-2xl font-semibold text-[#241914]"
+            className="mt-2 titulo-tema text-2xl font-semibold text-[#241914]"
           >
             Escribe tu carta
           </h2>
@@ -105,7 +105,7 @@ export function FormularioCarta({
               onChange={(e) => onChangeNombre(e.target.value)}
               disabled={enviando}
               required
-              className="w-full rounded-xl border border-[#d4bfa4] bg-white px-3.5 py-2.5 text-base text-[#241914] placeholder:text-[#8f7c6f] transition focus:border-[#8f1d24] focus:ring-2 focus:ring-[#8f1d24]/20 focus:outline-none disabled:cursor-not-allowed disabled:opacity-65"
+              className="w-full rounded-xl border border-[#d4bfa4] bg-white px-3.5 py-2.5 text-base text-[#241914] placeholder:text-[#8f7c6f] transition focus:border-(--tinta) focus:ring-2 focus:ring-(--tinta)/20 focus:outline-none disabled:cursor-not-allowed disabled:opacity-65"
             />
           </div>
 
@@ -126,7 +126,7 @@ export function FormularioCarta({
               onChange={(e) => onChangeCiudad(e.target.value)}
               disabled={enviando}
               required
-              className="w-full rounded-xl border border-[#d4bfa4] bg-white px-3.5 py-2.5 text-base text-[#241914] placeholder:text-[#8f7c6f] transition focus:border-[#8f1d24] focus:ring-2 focus:ring-[#8f1d24]/20 focus:outline-none disabled:cursor-not-allowed disabled:opacity-65"
+              className="w-full rounded-xl border border-[#d4bfa4] bg-white px-3.5 py-2.5 text-base text-[#241914] placeholder:text-[#8f7c6f] transition focus:border-(--tinta) focus:ring-2 focus:ring-(--tinta)/20 focus:outline-none disabled:cursor-not-allowed disabled:opacity-65"
             />
           </div>
         </div>
@@ -144,7 +144,7 @@ export function FormularioCarta({
                 type="button"
                 disabled={enviando}
                 onClick={() => aplicarSugerencia(sugerencia.texto)}
-                className="cursor-pointer rounded-full border border-[#d8c1a3] bg-[#faf2e4] px-3 py-1.5 text-xs font-medium text-[#4a3427] transition hover:border-[#8f1d24] hover:bg-[#8f1d24]/10 hover:text-[#6e1118] focus-visible:ring-2 focus-visible:ring-[#8f1d24] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                className="cursor-pointer rounded-full border border-[#d8c1a3] bg-[#faf2e4] px-3 py-1.5 text-xs font-medium text-[#4a3427] transition hover:border-(--tinta) hover:bg-(--tinta)/10 hover:text-(--oscuro) focus-visible:ring-2 focus-visible:ring-(--tinta) focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
               >
                 + {sugerencia.etiqueta}
               </button>
@@ -164,7 +164,7 @@ export function FormularioCarta({
               aria-live="polite"
               className={`text-xs font-medium ${
                 caracteresRestantes <= 40
-                  ? "text-[#8f1d24]"
+                  ? "text-(--tinta)"
                   : "text-[#634f43]"
               }`}
             >
@@ -184,14 +184,14 @@ export function FormularioCarta({
             }
             disabled={enviando}
             required
-            className="w-full resize-y rounded-xl border border-[#d4bfa4] bg-white px-3.5 py-3 text-base leading-relaxed text-[#241914] placeholder:text-[#8f7c6f] transition focus:border-[#8f1d24] focus:ring-2 focus:ring-[#8f1d24]/20 focus:outline-none disabled:cursor-not-allowed disabled:opacity-65"
+            className="w-full resize-y rounded-xl border border-[#d4bfa4] bg-white px-3.5 py-3 text-base leading-relaxed text-[#241914] placeholder:text-[#8f7c6f] transition focus:border-(--tinta) focus:ring-2 focus:ring-(--tinta)/20 focus:outline-none disabled:cursor-not-allowed disabled:opacity-65"
           />
         </div>
 
         {error && (
           <div
             role="alert"
-            className="rounded-xl border border-[#8f1d24]/30 bg-[#8f1d24]/10 px-4 py-3 text-sm font-medium text-[#75141a]"
+            className="rounded-xl border border-(--tinta)/30 bg-(--tinta)/10 px-4 py-3 text-sm font-medium text-[#75141a]"
           >
             {error}
           </div>
@@ -200,7 +200,7 @@ export function FormularioCarta({
         <button
           type="submit"
           disabled={enviando}
-          className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-[#8f1d24] px-5 py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-[#76151b] focus-visible:ring-2 focus-visible:ring-[#8f1d24] focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-wait disabled:opacity-75"
+          className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-(--tinta) px-5 py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-(--oscuro) focus-visible:ring-2 focus-visible:ring-(--tinta) focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-wait disabled:opacity-75"
         >
           <span aria-hidden="true">{enviando ? "🛷" : "🎄"}</span>
           <span>

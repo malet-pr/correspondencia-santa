@@ -1,14 +1,19 @@
 "use client";
 
+import type { Personalidad } from "@/lib/personalidades";
 import { useEffect, useState, type FormEvent } from "react";
-import { MAX_CARTA_CARACTERES, type CartaReciente } from "@/lib/santa";
+import { MAX_CARTAS_RECIENTES, MAX_CARTA_CARACTERES, type CartaReciente } from "@/lib/santa";
 import { BuzonNavideno, type PestanaBuzon } from "@/components/BuzonNavideno";
 import { FormularioCarta } from "@/components/FormularioCarta";
 
-export function CorrespondenciaApp() {
-  const [nombre, setNombre] = useState("");
-  const [ciudad, setCiudad] = useState("");
-  const [carta, setCarta] = useState("");
+type Borrador = { nombre: string; ciudad: string; carta: string };
+
+export function CorrespondenciaApp({ personalidad, borrador, actualizar }: {
+  personalidad: Personalidad;
+  borrador: Borrador;
+  actualizar: React.Dispatch<React.SetStateAction<Borrador>>;
+}) {
+  const { nombre, ciudad, carta } = borrador;
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -22,7 +27,7 @@ export function CorrespondenciaApp() {
 
     async function cargarCartas() {
       try {
-        const respuesta = await fetch("/api/carta", { cache: "no-store" });
+        const respuesta = await fetch(`/api/carta?personalidad=${personalidad}`, { cache: "no-store" });
         if (!respuesta.ok) return;
         const datos = (await respuesta.json()) as { cartas?: CartaReciente[] };
         if (!cancelado && Array.isArray(datos.cartas)) {
@@ -41,7 +46,7 @@ export function CorrespondenciaApp() {
     return () => {
       cancelado = true;
     };
-  }, []);
+  }, [personalidad]);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -78,6 +83,7 @@ export function CorrespondenciaApp() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          personalidad,
           nombre: nombreLimpio,
           ciudad: ciudadLimpia,
           carta: cartaLimpia,
@@ -102,8 +108,8 @@ export function CorrespondenciaApp() {
       setCartasRecientes((previas) => [
         nuevaPostal,
         ...previas.filter((item) => item.id !== nuevaPostal.id),
-      ]);
-      setCarta("");
+      ].slice(0, MAX_CARTAS_RECIENTES));
+      actualizar((actual) => actual === borrador ? { ...actual, carta: "" } : actual);
     } catch {
       setError(
         "No pudimos conectar con el taller del Polo Norte. Verifica tu conexión."
@@ -127,9 +133,9 @@ export function CorrespondenciaApp() {
           carta={carta}
           enviando={enviando}
           error={error}
-          onChangeNombre={setNombre}
-          onChangeCiudad={setCiudad}
-          onChangeCarta={setCarta}
+          onChangeNombre={(nombre) => actualizar({ ...borrador, nombre })}
+          onChangeCiudad={(ciudad) => actualizar({ ...borrador, ciudad })}
+          onChangeCarta={(carta) => actualizar({ ...borrador, carta })}
           onSubmit={handleSubmit}
         />
       </div>
