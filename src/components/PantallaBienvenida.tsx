@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { personalidades, santas, type Personalidad } from "@/lib/personalidades";
 
 export function PantallaBienvenida({ elegir }: { elegir: (id: Personalidad) => void }) {
@@ -15,8 +16,8 @@ export function PantallaBienvenida({ elegir }: { elegir: (id: Personalidad) => v
               className="estampilla borde-correo-navideno">
               <span className="ilustracion" aria-hidden="true">
                 <span className="matasellos">Polo Norte<br />{santa.marca}</span>
-                <span className="retrato">{santa.emoji}</span>
               </span>
+              <Image className="retrato" src={santa.retrato} alt="" sizes="170px" />
               <span className="leyenda">
                 <strong>{santa.nombre}</strong>
                 {santa.descripcion}

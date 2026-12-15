@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 import { PantallaBienvenida } from "@/components/PantallaBienvenida";
 import { santas, type Personalidad } from "@/lib/personalidades";
@@ -38,9 +39,12 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center gap-3 xl:shrink-0">
             {id && (
               <button onClick={() => cambiarSanta(null)}
-                className="cursor-pointer rounded-2xl border border-white/50 px-4 py-3 text-sm hover:bg-white/10">
-                <span className="block font-bold">{santas[id].nombre}</span>
-                ← Cambiar Santa
+                className="flex cursor-pointer items-center gap-2 rounded-2xl border border-white/50 px-3 py-2 text-sm hover:bg-white/10">
+                <Image src={santas[id].retrato} alt="" width={52} height={52} />
+                <span>
+                  <span className="block font-bold">{santas[id].nombre}</span>
+                  ← Cambiar Santa
+                </span>
               </button>
             )}
             <div className="flex items-center gap-3 self-start rounded-2xl border border-[#fffdf7]/20 bg-black/20 px-4 py-3 text-sm lg:self-center">
