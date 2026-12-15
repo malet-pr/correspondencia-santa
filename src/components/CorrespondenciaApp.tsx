@@ -92,10 +92,11 @@ export function CorrespondenciaApp({ personalidad, borrador, actualizar }: {
 
       const datos = (await respuestaHttp.json()) as {
         carta?: CartaReciente;
+        respuesta?: string;
         error?: string;
       };
 
-      if (!respuestaHttp.ok || !datos.carta) {
+      if (!respuestaHttp.ok || !datos.carta || !datos.respuesta) {
         setError(
           datos.error ||
             "Ocurrió un inconveniente al entregar tu carta. Inténtalo de nuevo."
@@ -103,7 +104,7 @@ export function CorrespondenciaApp({ personalidad, borrador, actualizar }: {
         return;
       }
 
-      const nuevaPostal = datos.carta;
+      const nuevaPostal = { ...datos.carta, respuesta: datos.respuesta };
       setPostalActual(nuevaPostal);
       setCartasRecientes((previas) => [
         nuevaPostal,
