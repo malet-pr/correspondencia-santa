@@ -18,7 +18,7 @@ export interface CartaReciente {
   carta: string;
   respuesta: string;
   selloPostal: string;
-  creadaEn: string;
+  createdAt: string;
 }
 
 export type ResultadoValidacion =
@@ -95,7 +95,7 @@ export function guardarCarta(
     carta: datos.carta,
     respuesta,
     selloPostal,
-    creadaEn: new Date().toISOString(),
+    createdAt: new Date().toISOString(),
   };
 
   almacen.unshift(nuevaCarta);

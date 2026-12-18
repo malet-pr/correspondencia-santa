@@ -144,7 +144,7 @@ export function BuzonNavideno({
 
                 <div className="mt-6 rounded-xl border border-[#e6d5be] bg-[#faf3e7] px-4 py-3">
                   <p className="text-xs font-semibold tracking-wide text-[#6b5446] uppercase">
-                    Tu carta enviada ({formatearFecha(postalActual.creadaEn)})
+                    Tu carta enviada ({formatearFecha(postalActual.createdAt)})
                   </p>
                   <p className="mt-1 text-sm text-[#433329]">
                     “{postalActual.carta}”
@@ -208,7 +208,7 @@ export function BuzonNavideno({
                             </span>
                           </p>
                           <span className="text-xs font-medium text-[#6b5446]">
-                            {formatearFecha(item.creadaEn)}
+                            {formatearFecha(item.createdAt)}
                           </span>
                         </div>
                         <p className="mt-1.5 line-clamp-2 text-sm text-[#4a372c]">

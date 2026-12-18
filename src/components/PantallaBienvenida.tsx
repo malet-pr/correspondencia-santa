@@ -17,7 +17,7 @@ export function PantallaBienvenida({ elegir }: { elegir: (id: Personalidad) => v
               <span className="ilustracion" aria-hidden="true">
                 <span className="matasellos">Polo Norte<br />{santa.marca}</span>
               </span>
-              <Image className="retrato" src={santa.retrato} alt="" sizes="170px" />
+              <Image className="retrato" src={santa.retrato} alt="" sizes="170px" loading="eager"/>
               <span className="leyenda">
                 <strong>{santa.nombre}</strong>
                 {santa.descripcion}
